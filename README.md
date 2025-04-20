@@ -6,20 +6,23 @@ This document provides instructions for running the diagnostic scripts used to t
 
 Tests basic EMR and Spark functionality to ensure the environment is working properly.
 
+# Add Data to S3 Bucket
+aws s3 cp transactions_2025-04-19.csv s3://ecommerce-analytics-emr-data-prod/raw/transactions/dt=2025-04-19 --profile edii-ai-bot-1
+
 ```bash
 # Upload the minimal test script
 aws s3 cp scripts/minimal_test.py s3://ecommerce-analytics-emr-data-prod/jobs/minimal_test.py --profile edii-ai-bot-1
 
 # Submit the job to EMR
 aws emr add-steps \
-  --cluster-id j-3A71ECUTSGMQ7 \
+  --cluster-id j-1R5WJQA1IDAUU \
   --steps 'Type=Spark,Name="Minimal Test",ActionOnFailure=CONTINUE,Args=[--deploy-mode,cluster,s3://ecommerce-analytics-emr-data-prod/jobs/minimal_test.py]' \
   --profile edii-ai-bot-1
 
 # Check job status
 aws emr describe-step \
-  --cluster-id j-3A71ECUTSGMQ7 \
-  --step-id s-072068814Z2BXD2EJTP2 \
+  --cluster-id j-1R5WJQA1IDAUU \
+  --step-id s-02869213D5GVZLR3OX7A \
   --profile edii-ai-bot-1
 ```
 
@@ -33,14 +36,14 @@ aws s3 cp scripts/transaction_data_test.py s3://ecommerce-analytics-emr-data-pro
 
 # Submit the job to EMR
 aws emr add-steps \
-  --cluster-id j-3A71ECUTSGMQ7 \
+  --cluster-id j-1R5WJQA1IDAUU \
   --steps 'Type=Spark,Name="Transaction Data Test",ActionOnFailure=CONTINUE,Args=[--deploy-mode,cluster,s3://ecommerce-analytics-emr-data-prod/jobs/transaction_data_test.py]' \
   --profile edii-ai-bot-1
 
 # Check job status
 aws emr describe-step \
-  --cluster-id j-3A71ECUTSGMQ7 \
-  --step-id s-0628157V2TCYZY7PQWE \
+  --cluster-id j-1R5WJQA1IDAUU \
+  --step-id s-06464341Y9P8AAJRKDVB \
   --profile edii-ai-bot-1
 ```
 
@@ -54,14 +57,14 @@ aws s3 cp scripts/hive_tables.py s3://ecommerce-analytics-emr-data-prod/jobs/hiv
 
 # Submit the job to EMR
 aws emr add-steps \
-  --cluster-id j-3A71ECUTSGMQ7 \
+  --cluster-id j-1R5WJQA1IDAUU \
   --steps 'Type=Spark,Name="Hive Tables Test",ActionOnFailure=CONTINUE,Args=[--deploy-mode,cluster,s3://ecommerce-analytics-emr-data-prod/jobs/hive_tables.py]' \
   --profile edii-ai-bot-1
 
 # Check job status
 aws emr describe-step \
-  --cluster-id j-3A71ECUTSGMQ7 \
-  --step-id s-09464251VNS5COMGUU2D \
+  --cluster-id j-1R5WJQA1IDAUU \
+  --step-id s-06500083VFY05AEBWTAB \
   --profile edii-ai-bot-1
 ```
 
